@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>马哥工业 - 工业导航</title>
+    <title>马哥工业&一个实用的快捷网页导航网站...</title>
     <style>
         * {
             margin: 0;
@@ -66,6 +66,80 @@
             font-size:14px;
             font-weight:bold;
         }
+
+        /* 防伪码输入器：固定在页面左侧 */
+        .anti-fake-panel{
+            position: fixed;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            background: rgba(36, 37, 41, 0.95);
+            border: 1px solid #fb7299;
+            border-radius: 14px;
+            padding: 14px;
+            width: 180px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+        }
+        .anti-fake-title{
+            font-size: 14px;
+            color: #fb7299;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .anti-fake-input{
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #2b2c31;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 8px;
+        }
+        .anti-fake-input:focus{
+            border-color: #fb7299;
+        }
+        .anti-fake-btn{
+            width: 100%;
+            padding: 8px 0;
+            border: none;
+            border-radius: 6px;
+            background: #fb7299;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .anti-fake-btn:hover{
+            background: #ff8fab;
+        }
+        .anti-fake-msg{
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            min-height: 16px;
+        }
+        .anti-fake-msg.ok{
+            color: #67e8f9;
+        }
+        .anti-fake-msg.err{
+            color: #ff6b6b;
+        }
+        .mggy-logo{
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #ffd700;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+            margin-top: 10px;
+            line-height:1.6;
+        }
+
         /* 搜索区域 */
         .search-wrap{
             max-width:700px;
@@ -141,17 +215,25 @@
             color:#888;
             font-size:14px;
         }
+
+        /* 窄屏时避免遮挡内容 */
+        @media (max-width: 900px){
+            .anti-fake-panel{
+                position: static;
+                transform: none;
+                width: auto;
+                margin: 12px 20px 0;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="header">
         <div>
             <span class="title-main">马哥工业</span>
-            <div class="title-sub">哔哩哔哩关注马哥工业回血</div>
-            <div style="font-size:12px;color:#fff;margin-top:3px;">x包哥工业SVIP  郑哥工业是**</div>
-            <div style="font-size:28px;font-weight:bold;color:#fff;margin-top:6px;letter-spacing:2px;">郑哥工业是大***</div>
-
-
+            <div class="title-sub">哔哩哔哩关注马哥工业回血~</div>
+            <div style="font-size:12px;color:#fff;margin-top:3px;">x纸上繁星:SVIP</div>
+            <div style="font-size:28px;font-weight:bold;color:#fff;margin-top:6px;letter-spacing:2px;">请注意郑哥工业是盗版，请辨认后说</div>
         </div>
         <!-- MC草方块 + 5颗星 -->
         <div class="grass-box-area">
@@ -159,25 +241,40 @@
             <div class="star-text">⭐⭐⭐⭐⭐</div>
         </div>
         <div class="header-right">
-        <!-- 蓝色B站关注按钮 -->
-        <a class="bili-follow-btn"
-           href="https://space.bilibili.com/3706988234017013?spm_id_from=333.1007.0.0"
-           target="_blank"
-           rel="noopener">
-            📺 关注
-        </a>
+            <!-- 蓝色B站关注按钮 -->
+            <a class="bili-follow-btn"
+               href="https://space.bilibili.com/3706988234017013?spm_id_from=333.1007.0.0"
+               target="_blank"
+               rel="noopener">
+                📺 关注
+            </a>
         </div>
     </div>
+
+    <!-- 左侧防伪码输入器 -->
+    <div class="anti-fake-panel">
+        <div class="anti-fake-title">防伪码验证</div>
+        <input id="antiFakeInput" class="anti-fake-input" type="password" placeholder="请输入防伪码" autocomplete="off">
+        <button class="anti-fake-btn" onclick="verifyAntiFake()">验证</button>
+        <div id="antiFakeMsg" class="anti-fake-msg"></div>
+        <div id="mggyLogo" class="mggy-logo">MGGY-WINDOWS<br>马宇鑫制作HTML<br>合格证-SC08</div>
+    </div>
+
     <!-- 搜索框 -->
     <div class="search-wrap">
         <input id="search-input" placeholder="输入关键词搜索，百度/必应" type="text">
         <button class="search-btn" onclick="searchBaidu()">百度搜索</button>
         <button class="search-btn" onclick="searchBing()">必应搜索</button>
     </div>
+
     <div class="container">
         <h2 class="nav-title">快捷导航</h2>
         <div class="card-grid">
             <!-- 原有卡片 -->
+            <a class="card" href="https://www.zyjl.cn/tongling/workbook_174_5.html" target="_blank">
+                <div class="card-icon">▶️</div>
+                <div>五上基训所有完整答案免费</div>
+            </a>
             <a class="card" href="https://ws.imc.re/" target="_blank">
                 <div class="card-icon">MC网页版</div>
                 <div>我的世界网页版</div>
@@ -264,7 +361,7 @@
                 <div class="card-icon">🌐</div>
                 <div>W3school</div>
             </a>
-            <!-- 再加其他实用网站 -->
+            <!-- 再加其他实用网站 -->
             <a class="card" href="https://tool.chinaz.com/" target="_blank">
                 <div class="card-icon">🔧</div>
                 <div>站长工具</div>
@@ -308,9 +405,11 @@
             </a>
         </div>
     </div>
+
     <footer>
         ©2026 B站马哥工业 | 个人导航主页，仅供学习娱乐使用
     </footer>
+
     <script>
         function searchBaidu(){
             let kw = document.getElementById("search-input").value.trim();
@@ -320,6 +419,29 @@
             let kw = document.getElementById("search-input").value.trim();
             if(kw) window.open("https://cn.bing.com/search?q="+encodeURIComponent(kw));
         }
+
+        // 防伪码验证
+        function verifyAntiFake(){
+            const input = document.getElementById("antiFakeInput");
+            const msg = document.getElementById("antiFakeMsg");
+            const logo = document.getElementById("mggyLogo");
+            const code = input.value.trim();
+
+            if(code === "296350082"){
+                msg.textContent = "验证成功";
+                msg.className = "anti-fake-msg ok";
+                logo.style.display = "block";
+            }else{
+                msg.textContent = "防伪码错误";
+                msg.className = "anti-fake-msg err";
+                logo.style.display = "none";
+            }
+        }
+
+        // 按回车键也能验证
+        document.getElementById("antiFakeInput").addEventListener("keydown", function(e){
+            if(e.key === "Enter") verifyAntiFake();
+        });
     </script>
 </body>
 </html>
